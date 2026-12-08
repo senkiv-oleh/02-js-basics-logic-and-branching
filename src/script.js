@@ -1,182 +1,211 @@
-/**
- * Task 2.1: Явне перетворення у булеве значення (boolean).
- * @param {any} value
- * @returns {boolean}
- */
+
+// Завдання 2.1. Перетворення у булеве значення
 function toBoolean(value) {
-  // TODO: Implement function
+  return Boolean(value); // Перетворюємо значення на true або false
 }
 
-/**
- * Task 2.2: Перетворення значення у число. Якщо результат NaN або не число, повернути 0.
- * @param {any} value
- * @returns {number}
- */
+// Завдання 2.2. Перетворення у число
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  let num = Number(value); // Перетворюємо значення на число
+
+  if (Number.isNaN(num)) {
+    return 0; // Якщо не число, повертаємо 0
+  }
+
+  return num;
 }
 
-/**
- * Task 2.3: Перевірити, чи є значення хибним (falsy) в JavaScript.
- * @param {any} value
- * @returns {boolean}
- */
+// Завдання 2.3. Перевірка на хибне значення
 function isFalsy(value) {
-  // TODO: Implement function
+  return !value; // Заперечення значення
 }
 
-/**
- * Task 2.4: Повернути value, якщо воно не є null і не є undefined, інакше повернути defaultValue.
- * (Використовуйте оператор nullish coalescing `??`).
- * @param {any} value
- * @param {any} defaultValue
- * @returns {any}
- */
+// Завдання 2.4. Значення за замовчуванням
 function getFallback(value, defaultValue) {
-  // TODO: Implement function
+  return value ?? defaultValue; // Заміна null або undefined
 }
 
-/**
- * Task 2.5: Визначити категорію числа:
- * - "positive_even" — додатне і парне
- * - "positive_odd"  — додатне і непарне
- * - "negative"      — від'ємне
- * - "zero"          — дорівнює 0
- * - "invalid"       — якщо передано не число або NaN
- * @param {any} num
- * @returns {string}
- */
+// Завдання 2.5. Визначення категорії числа
 function checkNumberCategory(num) {
-  // TODO: Implement function
+  if (typeof num !== "number" || Number.isNaN(num)) {
+    return "invalid"; // Некоректне значення
+  }
+
+  if (num === 0) {
+    return "zero";
+  }
+
+  if (num < 0) {
+    return "negative";
+  }
+
+  if (num % 2 === 0) {
+    return "positive_even"; // Додатне парне
+  }
+
+  return "positive_odd"; // Додатне непарне
 }
 
-/**
- * Task 2.6: Повернути назву дня тижня за його номером (1 -> "Monday", ..., 7 -> "Sunday").
- * Для всіх інших значень повернути "Invalid day".
- * (Використовуйте оператор switch).
- * @param {number} day
- * @returns {string}
- */
+// Завдання 2.6. Назва дня тижня
 function getDayName(day) {
-  // TODO: Implement function
+  switch (day) {
+    case 1: return "Monday";
+    case 2: return "Tuesday";
+    case 3: return "Wednesday";
+    case 4: return "Thursday";
+    case 5: return "Friday";
+    case 6: return "Saturday";
+    case 7: return "Sunday";
+    default: return "Invalid day"; // Неправильний номер
+  }
 }
 
-/**
- * Task 2.7: Перевірити, чи є рік високосним.
- * Рік є високосним, якщо він ділиться на 4 і не ділиться на 100, АБО ділиться на 400.
- * @param {number} year
- * @returns {boolean}
- */
+// Завдання 2.7. Перевірка високосного року
 function isLeapYear(year) {
-  // TODO: Implement function
+  return (year % 4 === 0 && year % 100 !== 0)
+    || year % 400 === 0;
 }
 
-/**
- * Task 2.8: Оцінювання успішності за результатом (score від 0 до 100):
- * - 90-100: "A"
- * - 80-89:  "B"
- * - 70-79:  "C"
- * - 60-69:  "D"
- * - 0-59:   "F"
- * - Якщо score поза межами 0-100 або не є числом: "Invalid score"
- * @param {number} score
- * @returns {string}
- */
+// Завдання 2.8. Визначення оцінки
 function getGrade(score) {
-  // TODO: Implement function
+  if (typeof score !== "number" || Number.isNaN(score)
+      || score < 0 || score > 100) {
+    return "Invalid score";
+  }
+
+  if (score >= 90) {
+    return "A";
+  } else if (score >= 80) {
+    return "B";
+  } else if (score >= 70) {
+    return "C";
+  } else if (score >= 60) {
+    return "D";
+  } else {
+    return "F";
+  }
 }
 
-/**
- * Task 2.9: Обчислити підсумкову ціну зі знижкою:
- * - VIP покупці (isVIP === true): знижка 20% при покупці від 100$, інакше 10%.
- * - Звичайні покупці: знижка 10% при покупці від 200$, інакше знижки немає (0%).
- * @param {boolean} isVIP
- * @param {number} totalAmount
- * @returns {number}
- */
+// Завдання 2.9. Розрахунок ціни зі знижкою
 function calculateDiscount(isVIP, totalAmount) {
-  // TODO: Implement function
+  let discount = 0; // Початкова знижка
+
+  if (isVIP === true) {
+    if (totalAmount >= 100) {
+      discount = 0.2; // Знижка 20%
+    } else {
+      discount = 0.1; // Знижка 10%
+    }
+  } else if (totalAmount >= 200) {
+    discount = 0.1;
+  }
+
+  return totalAmount * (1 - discount);
 }
 
-/**
- * Task 2.10: Повернути команду для світлофора за кольором (незалежно від регістру):
- * - "red"    -> "STOP"
- * - "yellow" -> "READY"
- * - "green"  -> "GO"
- * - будь-який інший колір чи тип -> "UNKNOWN"
- * @param {string} color
- * @returns {string}
- */
+// Завдання 2.10. Команда світлофора
 function getTrafficSignal(color) {
-  // TODO: Implement function
+  if (typeof color !== "string") {
+    return "UNKNOWN";
+  }
+
+  // Перетворюємо колір на малі літери
+  switch (color.toLowerCase()) {
+    case "red": return "STOP";
+    case "yellow": return "READY";
+    case "green": return "GO";
+    default: return "UNKNOWN";
+  }
 }
 
-/**
- * Task 2.11: Перевірити допуск до перегляду фільму:
- * - Якщо фільм НЕ має обмеження (isRestricted === false) -> true
- * - Якщо фільм обмежений: допуск є, якщо age >= 18 АБО (age >= 13 І hasParent === true)
- * @param {number} age
- * @param {boolean} hasParent
- * @param {boolean} isRestricted
- * @returns {boolean}
- */
+// Завдання 2.11. Допуск до перегляду фільму
 function canAccessMovie(age, hasParent, isRestricted) {
-  // TODO: Implement function
+  if (isRestricted === false) {
+    return true; // Фільм без обмежень
+  }
+
+  // Перевіряємо вік та наявність батьків
+  return age >= 18 || (age >= 13 && hasParent === true);
 }
 
-/**
- * Task 2.12: Повернути пору року за номером місяця (1-12):
- * - 12, 1, 2:   "Winter"
- * - 3, 4, 5:    "Spring"
- * - 6, 7, 8:    "Summer"
- * - 9, 10, 11:  "Autumn"
- * - Інше значення: "Invalid month"
- * @param {number} month
- * @returns {string}
- */
+// Завдання 2.12. Визначення пори року
 function getSeason(month) {
-  // TODO: Implement function
+  switch (month) {
+    case 12:
+    case 1:
+    case 2:
+      return "Winter";
+
+    case 3:
+    case 4:
+    case 5:
+      return "Spring";
+
+    case 6:
+    case 7:
+    case 8:
+      return "Summer";
+
+    case 9:
+    case 10:
+    case 11:
+      return "Autumn";
+
+    default:
+      return "Invalid month";
+  }
 }
 
-/**
- * Task 2.13: Простий калькулятор для операцій "+", "-", "*", "/":
- * - Якщо операція "/" і b === 0 -> повернути "Error: Division by zero"
- * - Якщо операція невідома -> повернути "Error: Invalid operation"
- * @param {number} a
- * @param {number} b
- * @param {string} operation
- * @returns {number|string}
- */
+// Завдання 2.13. Простий калькулятор
 function simpleCalculator(a, b, operation) {
-  // TODO: Implement function
+  switch (operation) {
+    case "+":
+      return a + b; // Додавання
+
+    case "-":
+      return a - b; // Віднімання
+
+    case "*":
+      return a * b; // Множення
+
+    case "/":
+      if (b === 0) {
+        return "Error: Division by zero";
+      }
+      return a / b; // Ділення
+
+    default:
+      return "Error: Invalid operation";
+  }
 }
 
-/**
- * Task 2.14: Форматування ціни з валютою:
- * - Якщо price некоректне (NaN, null, undefined, typeof !== 'number' або price < 0), повернути "Invalid price"
- * - currency за замовчуванням "$" (якщо не передано або порожній рядок)
- * - Приклад: (100, "€") -> "€100", (50) -> "$50"
- * @param {number} price
- * @param {string} [currency]
- * @returns {string}
- */
+// Завдання 2.14. Форматування ціни
 function formatPrice(price, currency) {
-  // TODO: Implement function
+  if (typeof price !== "number" || Number.isNaN(price)
+      || price < 0) {
+    return "Invalid price";
+  }
+
+  // Якщо валюту не вказано, використовуємо долар
+  if (currency === undefined || currency === "") {
+    currency = "$";
+  }
+
+  return currency + price;
 }
 
-/**
- * Task 2.15: Перевірка порівняння двох значень:
- * - "strict" — якщо значення строго рівні (a === b)
- * - "loose" — якщо значення нестрого рівні (a == b), але НЕ строго рівні
- * - "none" — якщо значення не рівні
- * @param {any} a
- * @param {any} b
- * @returns {string}
- */
+// Завдання 2.15. Порівняння значень
 function checkEqualityType(a, b) {
-  // TODO: Implement function
+  if (a === b) {
+    return "strict"; // Однакові значення і типи
+  } else if (a == b) {
+    return "loose"; // Рівність із перетворенням типів
+  } else {
+    return "none"; // Значення не рівні
+  }
 }
 
+// Експорт функцій для автоматичних тестів
 module.exports = {
   toBoolean,
   toNumberOrZero,
@@ -194,3 +223,4 @@ module.exports = {
   formatPrice,
   checkEqualityType
 };
+

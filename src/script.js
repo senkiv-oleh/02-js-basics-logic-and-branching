@@ -4,7 +4,7 @@
  * @returns {boolean}
  */
 function toBoolean(value) {
-  // TODO: Implement function
+  return Boolean(value);
 }
 
 /**
@@ -13,7 +13,12 @@ function toBoolean(value) {
  * @returns {number}
  */
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  const result = Number(value);
+  // Якщо перетворення дало NaN (наприклад, "abc" або undefined) — повертаємо 0
+  if (Number.isNaN(result)) {
+    return 0;
+  }
+  return result;
 }
 
 /**
@@ -22,7 +27,8 @@ function toNumberOrZero(value) {
  * @returns {boolean}
  */
 function isFalsy(value) {
-  // TODO: Implement function
+  // Оператор ! перетворює значення на boolean і змінює його на протилежне
+  return !value;
 }
 
 /**
@@ -33,7 +39,8 @@ function isFalsy(value) {
  * @returns {any}
  */
 function getFallback(value, defaultValue) {
-  // TODO: Implement function
+  // ?? підставляє defaultValue лише для null та undefined (0, '' і false залишаються)
+  return value ?? defaultValue;
 }
 
 /**
@@ -47,7 +54,21 @@ function getFallback(value, defaultValue) {
  * @returns {string}
  */
 function checkNumberCategory(num) {
-  // TODO: Implement function
+  // Спочатку відсіюємо все, що не є коректним числом
+  if (typeof num !== 'number' || Number.isNaN(num)) {
+    return 'invalid';
+  }
+  if (num === 0) {
+    return 'zero';
+  }
+  if (num < 0) {
+    return 'negative';
+  }
+  // Число додатне: перевіряємо парність за остачею від ділення на 2
+  if (num % 2 === 0) {
+    return 'positive_even';
+  }
+  return 'positive_odd';
 }
 
 /**
@@ -58,7 +79,25 @@ function checkNumberCategory(num) {
  * @returns {string}
  */
 function getDayName(day) {
-  // TODO: Implement function
+  // switch порівнює значення строго (===), тому рядок "1" потрапить у default
+  switch (day) {
+    case 1:
+      return 'Monday';
+    case 2:
+      return 'Tuesday';
+    case 3:
+      return 'Wednesday';
+    case 4:
+      return 'Thursday';
+    case 5:
+      return 'Friday';
+    case 6:
+      return 'Saturday';
+    case 7:
+      return 'Sunday';
+    default:
+      return 'Invalid day';
+  }
 }
 
 /**
@@ -68,7 +107,7 @@ function getDayName(day) {
  * @returns {boolean}
  */
 function isLeapYear(year) {
-  // TODO: Implement function
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
 /**
@@ -83,7 +122,23 @@ function isLeapYear(year) {
  * @returns {string}
  */
 function getGrade(score) {
-  // TODO: Implement function
+  // Некоректне значення: не число, NaN або поза межами 0-100
+  if (typeof score !== 'number' || Number.isNaN(score) || score < 0 || score > 100) {
+    return 'Invalid score';
+  }
+  if (score >= 90) {
+    return 'A';
+  }
+  if (score >= 80) {
+    return 'B';
+  }
+  if (score >= 70) {
+    return 'C';
+  }
+  if (score >= 60) {
+    return 'D';
+  }
+  return 'F';
 }
 
 /**
@@ -95,7 +150,18 @@ function getGrade(score) {
  * @returns {number}
  */
 function calculateDiscount(isVIP, totalAmount) {
-  // TODO: Implement function
+  let discountPercent;
+
+  if (isVIP === true) {
+    // VIP: 20% від 100$, інакше 10%
+    discountPercent = totalAmount >= 100 ? 20 : 10;
+  } else {
+    // Звичайний покупець: 10% від 200$, інакше без знижки
+    discountPercent = totalAmount >= 200 ? 10 : 0;
+  }
+
+  // Рахуємо в цілих відсотках, щоб уникнути похибок дробових чисел
+  return (totalAmount * (100 - discountPercent)) / 100;
 }
 
 /**
@@ -108,7 +174,22 @@ function calculateDiscount(isVIP, totalAmount) {
  * @returns {string}
  */
 function getTrafficSignal(color) {
-  // TODO: Implement function
+  // Не рядок (число, null тощо) — невідомий сигнал
+  if (typeof color !== 'string') {
+    return 'UNKNOWN';
+  }
+
+  // toLowerCase() робить порівняння незалежним від регістру
+  switch (color.toLowerCase()) {
+    case 'red':
+      return 'STOP';
+    case 'yellow':
+      return 'READY';
+    case 'green':
+      return 'GO';
+    default:
+      return 'UNKNOWN';
+  }
 }
 
 /**
@@ -121,7 +202,12 @@ function getTrafficSignal(color) {
  * @returns {boolean}
  */
 function canAccessMovie(age, hasParent, isRestricted) {
-  // TODO: Implement function
+  // Фільм без обмежень доступний усім
+  if (!isRestricted) {
+    return true;
+  }
+  // Обмежений фільм: від 18 років або від 13 років у супроводі батьків
+  return age >= 18 || (age >= 13 && hasParent === true);
 }
 
 /**
@@ -135,7 +221,26 @@ function canAccessMovie(age, hasParent, isRestricted) {
  * @returns {string}
  */
 function getSeason(month) {
-  // TODO: Implement function
+  switch (month) {
+    case 12:
+    case 1:
+    case 2:
+      return 'Winter';
+    case 3:
+    case 4:
+    case 5:
+      return 'Spring';
+    case 6:
+    case 7:
+    case 8:
+      return 'Summer';
+    case 9:
+    case 10:
+    case 11:
+      return 'Autumn';
+    default:
+      return 'Invalid month';
+  }
 }
 
 /**
@@ -148,7 +253,22 @@ function getSeason(month) {
  * @returns {number|string}
  */
 function simpleCalculator(a, b, operation) {
-  // TODO: Implement function
+  switch (operation) {
+    case '+':
+      return a + b;
+    case '-':
+      return a - b;
+    case '*':
+      return a * b;
+    case '/':
+      // На нуль ділити не можна
+      if (b === 0) {
+        return 'Error: Division by zero';
+      }
+      return a / b;
+    default:
+      return 'Error: Invalid operation';
+  }
 }
 
 /**
@@ -161,7 +281,14 @@ function simpleCalculator(a, b, operation) {
  * @returns {string}
  */
 function formatPrice(price, currency) {
-  // TODO: Implement function
+  // Некоректна ціна: не число, NaN або від'ємне значення
+  if (typeof price !== 'number' || Number.isNaN(price) || price < 0) {
+    return 'Invalid price';
+  }
+
+  // Порожній рядок або відсутня валюта -> "$" за замовчуванням
+  const symbol = currency || '$';
+  return `${symbol}${price}`;
 }
 
 /**
@@ -174,7 +301,14 @@ function formatPrice(price, currency) {
  * @returns {string}
  */
 function checkEqualityType(a, b) {
-  // TODO: Implement function
+  if (a === b) {
+    return 'strict';
+  }
+  // Тут навмисно використано нестроге порівняння ==, щоб відрізнити "loose" від "none"
+  if (a == b) {
+    return 'loose';
+  }
+  return 'none';
 }
 
 module.exports = {

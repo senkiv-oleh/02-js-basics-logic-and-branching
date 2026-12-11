@@ -4,7 +4,7 @@
  * @returns {boolean}
  */
 function toBoolean(value) {
-  // TODO: Implement function
+  return Boolean(value)
 }
 
 /**
@@ -13,7 +13,12 @@ function toBoolean(value) {
  * @returns {number}
  */
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  let num = Number(value)
+  if (Number.isNaN(num)) {
+    return 0;
+  }
+  else return num
+
 }
 
 /**
@@ -22,7 +27,7 @@ function toNumberOrZero(value) {
  * @returns {boolean}
  */
 function isFalsy(value) {
-  // TODO: Implement function
+  return Boolean(!value)
 }
 
 /**
@@ -33,7 +38,7 @@ function isFalsy(value) {
  * @returns {any}
  */
 function getFallback(value, defaultValue) {
-  // TODO: Implement function
+  return value ?? defaultValue
 }
 
 /**
@@ -47,7 +52,21 @@ function getFallback(value, defaultValue) {
  * @returns {string}
  */
 function checkNumberCategory(num) {
-  // TODO: Implement function
+  if (typeof num !== "number" || Number.isNaN(num)) {
+    return "invalid"
+  }
+  else if (num === 0) {
+    return "zero"
+  }
+  else if (num < 0) {
+    return "negative"
+  }
+  else if (num > 0 && num % 2 === 0) {
+    return "positive_even"
+  }
+  else {
+    return "positive_odd"
+  }
 }
 
 /**
@@ -58,7 +77,24 @@ function checkNumberCategory(num) {
  * @returns {string}
  */
 function getDayName(day) {
-  // TODO: Implement function
+  switch (day) {
+    case 1:
+      return "Monday";
+    case 2:
+      return "Tuesday";
+    case 3:
+      return "Wednesday";
+    case 4:
+      return "Thursday";
+    case 5:
+      return "Friday";
+    case 6:
+      return "Saturday";
+    case 7:
+      return "Sunday";
+    default:
+      return "Invalid day";
+  }
 }
 
 /**
@@ -68,7 +104,12 @@ function getDayName(day) {
  * @returns {boolean}
  */
 function isLeapYear(year) {
-  // TODO: Implement function
+  if (year % 4 === 0 && year % 100 !== 0 || year % 400 === 0) {
+    return true
+  }
+  else {
+    return false
+  }
 }
 
 /**
@@ -83,7 +124,24 @@ function isLeapYear(year) {
  * @returns {string}
  */
 function getGrade(score) {
-  // TODO: Implement function
+  if (typeof score !== "number" || Number.isNaN(score) || score < 0 || score > 100) {
+    return "Invalid score";
+  }
+  else if (score >= 90) {
+    return "A";
+  }
+  else if (score >= 80 && score < 90) {
+    return "B";
+  }
+  else if (score >= 70 && score < 80) {
+    return "C";
+  }
+  else if (score >= 60 && score < 70) {
+    return "D";
+  }
+  else {
+    return "F";
+  }
 }
 
 /**
@@ -95,7 +153,28 @@ function getGrade(score) {
  * @returns {number}
  */
 function calculateDiscount(isVIP, totalAmount) {
-  // TODO: Implement function
+  let discount = 0;
+  if (isVIP === true) {
+
+    if (totalAmount >= 100) {
+      discount = 0.2;
+    }
+    else {
+      discount = 0.1;
+    }
+
+  }
+  else {
+
+    if (totalAmount >= 200) {
+      discount = 0.1;
+    }
+    else {
+      discount = 0;
+    }
+
+  }
+  return totalAmount * (1 - discount);
 }
 
 /**
@@ -108,7 +187,21 @@ function calculateDiscount(isVIP, totalAmount) {
  * @returns {string}
  */
 function getTrafficSignal(color) {
-  // TODO: Implement function
+  if (typeof color !== "string") {
+    return "UNKNOWN";
+  }
+  color = color.toLowerCase();
+
+  switch (color) {
+    case "red":
+      return "STOP";
+    case "yellow":
+      return "READY";
+    case "green":
+      return "GO";
+    default:
+      return "UNKNOWN"
+  }
 }
 
 /**
@@ -121,7 +214,15 @@ function getTrafficSignal(color) {
  * @returns {boolean}
  */
 function canAccessMovie(age, hasParent, isRestricted) {
-  // TODO: Implement function
+  if (isRestricted === false) {
+    return true;
+  }
+  else if (age >= 18 || (age >= 13 && hasParent === true)) {
+    return true;
+  }
+  else {
+    return false;
+  }
 }
 
 /**
@@ -135,7 +236,26 @@ function canAccessMovie(age, hasParent, isRestricted) {
  * @returns {string}
  */
 function getSeason(month) {
-  // TODO: Implement function
+  switch (month) {
+    case 12:
+    case 1:
+    case 2:
+      return "Winter";
+    case 3:
+    case 4:
+    case 5:
+      return "Spring";
+    case 6:
+    case 7:
+    case 8:
+      return "Summer";
+    case 9:
+    case 10:
+    case 11:
+      return "Autumn";
+    default:
+      return "Invalid month"
+  }
 }
 
 /**
@@ -148,7 +268,23 @@ function getSeason(month) {
  * @returns {number|string}
  */
 function simpleCalculator(a, b, operation) {
-  // TODO: Implement function
+
+  if (operation === "/" && b === 0) {
+    return "Error: Division by zero"
+  }
+
+  switch (operation) {
+    case "+":
+      return a + b;
+    case "-":
+      return a - b;
+    case "/":
+      return a / b;
+    case "*":
+      return a * b;
+    default:
+      return "Error: Invalid operation"
+  }
 }
 
 /**
@@ -161,7 +297,11 @@ function simpleCalculator(a, b, operation) {
  * @returns {string}
  */
 function formatPrice(price, currency) {
-  // TODO: Implement function
+  if (typeof price !== "number" || Number.isNaN(price) || price < 0) {
+    return "Invalid price"
+  }
+  currency = currency || "$";
+  return `${currency}${price}`;
 }
 
 /**
@@ -174,7 +314,15 @@ function formatPrice(price, currency) {
  * @returns {string}
  */
 function checkEqualityType(a, b) {
-  // TODO: Implement function
+  if (a === b) {
+    return "strict";
+  }
+  else if (a == b) {
+    return "loose";
+  }
+  else {
+    return "none"
+  }
 }
 
 module.exports = {

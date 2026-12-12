@@ -5,6 +5,7 @@
  */
 function toBoolean(value) {
   // TODO: Implement function
+  return Boolean(value);
 }
 
 /**
@@ -13,7 +14,12 @@ function toBoolean(value) {
  * @returns {number}
  */
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  try {
+  const number = Number(value);
+  return Number.isNaN(number) ? 0 : number;
+}catch {
+    return 0;
+  }
 }
 
 /**
@@ -23,6 +29,7 @@ function toNumberOrZero(value) {
  */
 function isFalsy(value) {
   // TODO: Implement function
+  return !value;
 }
 
 /**
@@ -34,6 +41,7 @@ function isFalsy(value) {
  */
 function getFallback(value, defaultValue) {
   // TODO: Implement function
+  return value ?? defaultValue;
 }
 
 /**
@@ -48,6 +56,10 @@ function getFallback(value, defaultValue) {
  */
 function checkNumberCategory(num) {
   // TODO: Implement function
+  if (typeof num !== "number" || Number.isNaN(num)) return "invalid";
+  if (num === 0) return "zero";
+  if (num < 0) return "negative";
+  return num % 2 === 0 ? "positive_even" : "positive_odd";
 }
 
 /**
@@ -59,6 +71,16 @@ function checkNumberCategory(num) {
  */
 function getDayName(day) {
   // TODO: Implement function
+  switch (day) {
+    case 1: return "Monday";
+    case 2: return "Tuesday";
+    case 3: return "Wednesday";
+    case 4: return "Thursday";
+    case 5: return "Friday"
+    case 6: return "Saturday";
+    case 7: return "Sunday";
+    default: return "Invalid day";
+  }
 }
 
 /**
@@ -69,6 +91,7 @@ function getDayName(day) {
  */
 function isLeapYear(year) {
   // TODO: Implement function
+  return (year % 4 === 0 && year % 100 !==0) || year % 400 === 0;
 }
 
 /**
@@ -84,6 +107,12 @@ function isLeapYear(year) {
  */
 function getGrade(score) {
   // TODO: Implement function
+  if (!Number.isFinite (score) || score < 0 || score > 100) return "Invalid score";
+  if (score >= 90) return "A";
+  if (score >= 80) return "B";
+  if (score >= 70) return "C";
+  if (score >= 60) return "D";
+  return "F";
 }
 
 /**
@@ -96,8 +125,11 @@ function getGrade(score) {
  */
 function calculateDiscount(isVIP, totalAmount) {
   // TODO: Implement function
+  if (isVIP === true) {
+    return totalAmount * (totalAmount >= 100 ? 0.8 : 0.9);
 }
-
+  return totalAmount >= 200 ? totalAmount * 0.9 : totalAmount;
+}
 /**
  * Task 2.10: Повернути команду для світлофора за кольором (незалежно від регістру):
  * - "red"    -> "STOP"
@@ -109,8 +141,14 @@ function calculateDiscount(isVIP, totalAmount) {
  */
 function getTrafficSignal(color) {
   // TODO: Implement function
+  if (typeof color !== "string") return "UNKNOWN";
+  switch (color.toLowerCase()) {
+    case "red": return "STOP";
+    case "yellow": return "READY";
+    case "green": return "GO";
+    default: return "UNKNOWN";
 }
-
+}
 /**
  * Task 2.11: Перевірити допуск до перегляду фільму:
  * - Якщо фільм НЕ має обмеження (isRestricted === false) -> true
@@ -122,6 +160,8 @@ function getTrafficSignal(color) {
  */
 function canAccessMovie(age, hasParent, isRestricted) {
   // TODO: Implement function
+  if (isRestricted === false) return true;
+  return age >= 18 || (age >= 13 && hasParent === true);
 }
 
 /**
@@ -136,6 +176,11 @@ function canAccessMovie(age, hasParent, isRestricted) {
  */
 function getSeason(month) {
   // TODO: Implement function
+  if (!Number.isInteger(month) || month < 1 || month > 12) return "Invalid month";
+  if (month === 12 || month <= 2) return "Winter";
+  if (month <= 5) return "Spring";
+  if (month <= 8) return "Summer";
+  return "Autumn";
 }
 
 /**
@@ -149,8 +194,14 @@ function getSeason(month) {
  */
 function simpleCalculator(a, b, operation) {
   // TODO: Implement function
+  switch (operation) {
+    case "+": return a + b;
+    case "-": return a - b;
+    case "*": return a * b;
+    case "/": return b === 0 ? "Error: Division by zero" : a / b;
+    default: return "Error: Invalid operation";
 }
-
+}
 /**
  * Task 2.14: Форматування ціни з валютою:
  * - Якщо price некоректне (NaN, null, undefined, typeof !== 'number' або price < 0), повернути "Invalid price"
@@ -162,6 +213,8 @@ function simpleCalculator(a, b, operation) {
  */
 function formatPrice(price, currency) {
   // TODO: Implement function
+  if (typeof price !== "number" || Number. isNaN(price) || price < 0) return "Invalid price";
+  return (currency || "$") + price;
 }
 
 /**
@@ -175,6 +228,9 @@ function formatPrice(price, currency) {
  */
 function checkEqualityType(a, b) {
   // TODO: Implement function
+  if (a === b) return "strict"; 
+  if (a == b) return "loose";
+  return "none";
 }
 
 module.exports = {

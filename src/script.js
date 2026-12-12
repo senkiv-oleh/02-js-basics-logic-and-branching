@@ -14,9 +14,12 @@ function toBoolean(value) {
  * @returns {number}
  */
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  try {
   const number = Number(value);
   return Number.isNaN(number) ? 0 : number;
+}catch {
+    return 0;
+  }
 }
 
 /**

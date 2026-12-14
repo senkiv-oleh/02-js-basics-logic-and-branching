@@ -4,7 +4,7 @@
  * @returns {boolean}
  */
 function toBoolean(value) {
-  // TODO: Implement function
+  return Boolean(value)
 }
 
 /**
@@ -13,8 +13,15 @@ function toBoolean(value) {
  * @returns {number}
  */
 function toNumberOrZero(value) {
-  // TODO: Implement function
+  const num = Number(value);
+
+  if (Number.isNaN(num)) {
+    return 0;
+  }
+
+  return num;
 }
+
 
 /**
  * Task 2.3: Перевірити, чи є значення хибним (falsy) в JavaScript.
@@ -22,7 +29,7 @@ function toNumberOrZero(value) {
  * @returns {boolean}
  */
 function isFalsy(value) {
-  // TODO: Implement function
+  return !value;
 }
 
 /**
@@ -33,7 +40,7 @@ function isFalsy(value) {
  * @returns {any}
  */
 function getFallback(value, defaultValue) {
-  // TODO: Implement function
+  return value ?? defaultValue;
 }
 
 /**
@@ -47,7 +54,15 @@ function getFallback(value, defaultValue) {
  * @returns {string}
  */
 function checkNumberCategory(num) {
-  // TODO: Implement function
+  return typeof num === 'number' && !Number.isNaN(num)
+    ? num > 0
+      ? num % 2 === 0
+        ? 'positive_even'
+        : 'positive_odd'
+      : num < 0
+        ? 'negative'
+        : 'zero'
+    : 'invalid';
 }
 
 /**
@@ -58,7 +73,16 @@ function checkNumberCategory(num) {
  * @returns {string}
  */
 function getDayName(day) {
-  // TODO: Implement function
+  switch (day) {
+    case 1: return 'Monday';
+    case 2: return 'Tuesday';
+    case 3: return 'Wednesday';
+    case 4: return 'Thursday';
+    case 5: return 'Friday';
+    case 6: return 'Saturday';
+    case 7: return 'Sunday';
+    default: return 'Invalid day'
+}
 }
 
 /**
@@ -68,7 +92,7 @@ function getDayName(day) {
  * @returns {boolean}
  */
 function isLeapYear(year) {
-  // TODO: Implement function
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
 /**
@@ -83,7 +107,17 @@ function isLeapYear(year) {
  * @returns {string}
  */
 function getGrade(score) {
-  // TODO: Implement function
+  return typeof score === 'number' && score >= 0 && score <= 100
+    ? score >= 90
+      ? 'A'
+      : score >= 80
+        ? 'B'
+        : score >= 70
+          ? 'C'
+          : score >= 60
+            ? 'D'
+            : 'F'
+    : 'Invalid score';
 }
 
 /**
@@ -95,7 +129,13 @@ function getGrade(score) {
  * @returns {number}
  */
 function calculateDiscount(isVIP, totalAmount) {
-  // TODO: Implement function
+  return isVIP
+    ? totalAmount >= 100
+      ? totalAmount * 0.8
+      : totalAmount * 0.9
+    : totalAmount >= 200
+      ? totalAmount * 0.9
+      : totalAmount;
 }
 
 /**
@@ -108,7 +148,15 @@ function calculateDiscount(isVIP, totalAmount) {
  * @returns {string}
  */
 function getTrafficSignal(color) {
-  // TODO: Implement function
+  return typeof color === 'string'
+    ? color.toLowerCase() === 'red'
+      ? 'STOP'
+      : color.toLowerCase() === 'yellow'
+        ? 'READY'
+        : color.toLowerCase() === 'green'
+          ? 'GO'
+          : 'UNKNOWN'
+    : 'UNKNOWN';
 }
 
 /**
@@ -121,7 +169,7 @@ function getTrafficSignal(color) {
  * @returns {boolean}
  */
 function canAccessMovie(age, hasParent, isRestricted) {
-  // TODO: Implement function
+  return !isRestricted || (age >= 18) || (age >= 13 && hasParent);
 }
 
 /**
@@ -135,8 +183,28 @@ function canAccessMovie(age, hasParent, isRestricted) {
  * @returns {string}
  */
 function getSeason(month) {
-  // TODO: Implement function
+  switch (month) {
+    case 12:
+    case 1:
+    case 2:
+      return "Winter";
+    case 3:
+    case 4:
+    case 5:
+      return "Spring";
+    case 6:
+    case 7:
+    case 8:
+      return "Summer";
+    case 9:
+    case 10:
+    case 11:
+      return "Autumn";
+    default:
+      return "Invalid month";
+  }
 }
+
 
 /**
  * Task 2.13: Простий калькулятор для операцій "+", "-", "*", "/":
@@ -148,7 +216,17 @@ function getSeason(month) {
  * @returns {number|string}
  */
 function simpleCalculator(a, b, operation) {
-  // TODO: Implement function
+  return operation === "+"
+    ? a + b
+    : operation === "-"
+      ? a - b
+      : operation === "*"
+        ? a * b
+        : operation === "/"
+          ? b === 0
+            ? "Error: Division by zero"
+            : a / b
+          : "Error: Invalid operation";
 }
 
 /**
@@ -161,7 +239,9 @@ function simpleCalculator(a, b, operation) {
  * @returns {string}
  */
 function formatPrice(price, currency) {
-  // TODO: Implement function
+  return typeof price === 'number' && !Number.isNaN(price) && price >= 0
+    ? `${currency || '$'}${price}`
+    : 'Invalid price';
 }
 
 /**
@@ -174,7 +254,11 @@ function formatPrice(price, currency) {
  * @returns {string}
  */
 function checkEqualityType(a, b) {
-  // TODO: Implement function
+  return a === b
+    ? 'strict'
+    : a == b
+      ? 'loose'
+      : 'none';
 }
 
 module.exports = {
